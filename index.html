@@ -67,6 +67,7 @@ input[type=text],input[type=password],input[type=url],textarea,select{font:inher
 .panel .save{font:inherit;font-size:15px;font-weight:700;padding:12px;border-radius:12px;border:1px solid var(--wa);background:var(--wa);color:#fff;cursor:pointer;width:100%;margin-top:8px}
 .panel .clear{font:inherit;font-size:13px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;width:100%;margin-top:8px}
 .panel .close{display:block;width:100%;font:inherit;font-size:15px;font-weight:700;padding:12px;border-radius:12px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;margin-top:22px}
+  .err-line{display:block;color:#b00020;font-weight:700;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -176,7 +177,7 @@ const DATA = [{"n":"Abir el saghir","h":"@abir.sag","co":"مش متأكد","ci":
 const HOSTS = [{"name":"ريهام شكري","content_type":"طبخ وأكل بيتي","followers_label":"33.8 ألف","city":"","country":"مصر","contact":"DM على تيك توك","contact_type":"dm","profile_url":"https://www.tiktok.com/@rehamshokry20"},{"name":"مطبخ أكلة هنية","content_type":"طبخ ووصفات","followers_label":"6.3 ألف","city":"","country":"مصر","contact":"DM على تيك توك","contact_type":"dm","profile_url":"https://www.tiktok.com/@akla_haneya"},{"name":"Nada Alsaeed (ندي السعيد)","content_type":"طبخ ووصفات مجرّبة","followers_label":"2.5 ألف","city":"","country":"مصر","contact":"DM على تيك توك","contact_type":"dm","profile_url":"https://www.tiktok.com/@nada.alsaeed.zaki"},{"name":"Om Anas (أم أنس)","content_type":"طبخ بيتي","followers_label":"4.2 ألف","city":"","country":"مصر","contact":"DM على تيك توك","contact_type":"dm","profile_url":"https://www.tiktok.com/@om.anas6178"},{"name":"مطبخ أم البنات وأحمد","content_type":"طبخ وأكل بيتي","followers_label":"4.8 ألف","city":"","country":"مصر","contact":"DM على تيك توك","contact_type":"dm","profile_url":"https://www.tiktok.com/@omalbnatahmed"},{"name":"حلو وحادق","content_type":"طبخ وحلويات","followers_label":"5.4 ألف","city":"","country":"مصر","contact":"انستجرام @sweet_spicy26 + يوتيوب","contact_type":"instagram","profile_url":"https://www.tiktok.com/@sweet_spicy26"},{"name":"Warda Hegazy (يوميات وردة)","content_type":"يوميات وفيديو قصير","followers_label":"1.3 ألف","city":"","country":"مصر","contact":"DM على تيك توك","contact_type":"dm","profile_url":"https://www.tiktok.com/@wardahegazy293"},{"name":"Farah Farag (فارح فرج)","content_type":"مكياج","followers_label":"13.2 ألف","city":"","country":"مصر","contact":"عنوان صالون منشور في بورسعيد","contact_type":"dm","profile_url":"https://www.tiktok.com/@farahfaragmakeupartist"},{"name":"MUA in Cairo (Mirez)","content_type":"مكياج","followers_label":"3.3 ألف","city":"","country":"مصر","contact":"01099671839","contact_type":"phone","profile_url":"https://www.tiktok.com/@beautybymirez"},{"name":"Dina Dimitry (دينا ديمتري)","content_type":"مكياج عرايس","followers_label":"2.2 ألف","city":"","country":"مصر","contact":"01006142525","contact_type":"phone","profile_url":"https://www.tiktok.com/@dina.dimitry"},{"name":"MakeupbySondos","content_type":"مكياج","followers_label":"1.6 ألف","city":"","country":"مصر","contact":"انستجرام @makeupbysondos","contact_type":"instagram","profile_url":"https://www.tiktok.com/@makeupbysondos"},{"name":"Mai Soliman (مي سليمان)","content_type":"تصميم وخياطة أزياء","followers_label":"27.6 ألف","city":"","country":"مصر","contact":"واتساب 01159239044 + انستجرام @maisoliman.couture","contact_type":"whatsapp","profile_url":"https://www.tiktok.com/@mai_soliman"},{"name":"ابره وخيط","content_type":"خياطة وأشغال يدوية","followers_label":"1.5 ألف","city":"","country":"مصر","contact":"DM على تيك توك","contact_type":"dm","profile_url":"https://www.tiktok.com/@ameraamera363"},{"name":"مــي (Mai)","content_type":"طبخ ومحتوى عام","followers_label":"16.6 ألف","city":"","country":"مصر","contact":"DM على تيك توك","contact_type":"dm","profile_url":"https://www.tiktok.com/@maimohamed042"},{"name":"Fatma Elfeky (فاطمة الفقي)","content_type":"محتوى شخصي وترفيهي","followers_label":"13.3 ألف","city":"","country":"مصر","contact":"DM على تيك توك","contact_type":"dm","profile_url":"https://www.tiktok.com/@fatma.elfeky"},{"name":"Yawmiyat 3ayla","content_type":"قصص وحياة عائلية","followers_label":"4.9 ألف","city":"","country":"مصر","contact":"DM على تيك توك","contact_type":"dm","profile_url":"https://www.tiktok.com/@yawmiyat.3ayla"},{"name":"ياسمين (Jassmin)","content_type":"وصفات وطبخ (مش متحقق)","followers_label":"6.7 ألف","city":"","country":"مصر","contact":"DM على تيك توك","contact_type":"dm","profile_url":"https://www.tiktok.com/@yassminalhady1"},{"name":"دينا منصور (Dina Mansour)","content_type":"مذيعة ومحتوى أكل","followers_label":"1.7 ألف","city":"","country":"مصر","contact":"DM على تيك توك","contact_type":"dm","profile_url":"https://www.tiktok.com/@dinamansour_1"}];
 const DB_URL = 'https://athar-lookup.onrender.com/db';
 const LOOKUP_URL = 'https://athar-lookup.onrender.com/lookup';
-const APP_VERSION = '1.6';
+const APP_VERSION = '1.7';
 const SECTIONS = [
   {id:'girls', label:'حسابات بنات'},
   {id:'work', label:'أصحاب شغل'},
@@ -399,7 +400,18 @@ function mergePhones(rows){
   return n;
 }
 
-let phStatus = {mode:'wait', n:0, code:0};
+let phStatus = {mode:'wait', n:0, code:0, hint:''};
+
+function injectedRows(){
+  try {
+    const d = window.__ATHAR_DATA__;
+    if (!d) return null;
+    if (Array.isArray(d)) return d;
+    if (Array.isArray(d.accounts)) return d.accounts;
+    if (Array.isArray(d.rows)) return d.rows;
+    return null;
+  } catch (_) { return null; }
+}
 
 function updatePhNote(){
   const box = el('ph-note'); if (!box) return;
@@ -409,13 +421,14 @@ function updatePhNote(){
     return;
   }
   if (phStatus.mode === 'err'){
-    box.innerHTML = 'مش قادر أجيب الأرقام من السيرفر' +
-      (phStatus.code ? ' (كود ' + phStatus.code + ')' : '') +
-      '. جرّب «حدّث البيانات» في الإعدادات.';
+    box.innerHTML = '<span class="err-line">⚠ الأرقام ماوصلتش' +
+      (phStatus.code ? ' — ' + phStatus.code : '') + '</span>' +
+      (phStatus.hint ? phStatus.hint : 'جرّب «حدّث البيانات» في الإعدادات.');
     return;
   }
   const total = DATA.filter(a => a.ph).length;
-  box.innerHTML = 'الأرقام محمّلة: ' + total + ' حساب فيه رقم — تحت كل كارت منهم زرار «أضف للرسايل».' +
+  box.innerHTML = 'الأرقام محمّلة' + (phStatus.code === 'payload' ? ' من التطبيق' : '') + ': ' +
+    total + ' حساب فيه رقم — تحت كل كارت منهم زرار «أضف للرسايل».' +
     '<button id="ph-only" style="display:inline-block;margin-inline-start:8px;margin-top:6px;padding:5px 12px;border:1px solid #111;border-radius:999px;background:#fff;font:inherit;font-size:12px;text-decoration:none">' +
       (state.phoneOnly ? 'وريني الكل' : 'اللي عندهم رقم بس') + '</button>';
   const b = el('ph-only');
@@ -423,21 +436,49 @@ function updatePhNote(){
 }
 
 async function loadPhones(){
+  /* 1) الأفضل: التطبيق بيحقن البيانات جاهزة قبل تحميل الصفحة. */
+  const inj = injectedRows();
+  if (inj){
+    const added = mergePhones(inj);
+    if (!added){
+      const k = inj.length ? Object.keys(inj[0] || {}).slice(0, 8).join(', ') : 'فاضية';
+      phStatus = {mode:'err', n:0, code:'البيانات جوه التطبيق',
+        hint:'البيانات اللي وصلت فيها ' + inj.length + ' حساب من غير رقم. مفاتيح أول حساب: ' + k};
+      updatePhNote(); renderMsgs(); return 0;
+    }
+    phStatus = {mode:'ok', n:added, code:'payload'};
+    buildFilters(); renderSectionTabs(); render(); updatePhNote(); renderMsgs();
+    return added;
+  }
+  /* 2) بعد كده: مفتاح يمرره التطبيق ونجيب /db بنفسنا. */
   const key = atharKey();
-  if (!key){ phStatus = {mode:'nokey', n:0, code:0}; updatePhNote(); return 0; }
+  if (!key){ phStatus = {mode:'nokey', n:0, code:0, hint:''}; updatePhNote(); renderMsgs(); return 0; }
   try {
     const res = await fetch(DB_URL, { headers: { 'x-athar-key': key }, cache: 'no-store' });
-    if (!res.ok){ phStatus = {mode:'err', n:0, code:res.status}; updatePhNote(); return 0; }
+    if (!res.ok){
+      phStatus = {mode:'err', n:0, code:'كود ' + res.status, hint:'السيرفر رفض المفتاح. جرّب «حدّث البيانات» في الإعدادات.'};
+      updatePhNote(); renderMsgs(); return 0;
+    }
     const body = await res.json();
     const rows = Array.isArray(body) ? body : (body.rows || body.accounts || body.data || []);
-    if (!Array.isArray(rows) || !rows.length){ phStatus = {mode:'err', n:0, code:res.status}; updatePhNote(); return 0; }
+    if (!Array.isArray(rows) || !rows.length){
+      phStatus = {mode:'err', n:0, code:'رد فاضي', hint:'السيرفر رد من غير أي صف. جرّب «حدّث البيانات» في الإعدادات.'};
+      updatePhNote(); renderMsgs(); return 0;
+    }
     const added = mergePhones(rows);
-    phStatus = {mode:'ok', n:added, code:200};
-    if (added){ buildFilters(); renderSectionTabs(); render(); }
-    updatePhNote();
+    if (!added){
+      phStatus = {mode:'err', n:0, code:'0 مطابقة', hint:'السيرفر رجّع ' + rows.length + ' صف بس مفيش ولا واحد اتطابق مع الكروت.'};
+      updatePhNote(); renderMsgs(); return 0;
+    }
+    phStatus = {mode:'ok', n:added, code:'db'};
+    buildFilters(); renderSectionTabs(); render(); updatePhNote(); renderMsgs();
     return added;
-  } catch (_) { phStatus = {mode:'err', n:0, code:0}; updatePhNote(); return 0; }
+  } catch (e) {
+    phStatus = {mode:'err', n:0, code:'مفيش اتصال', hint:'مش قادر أوصل للسيرفر — اتأكد من النت وجرّب «حدّث البيانات».'};
+    updatePhNote(); renderMsgs(); return 0;
+  }
 }
+window.atharLoadNumbers = loadPhones;
 
 /* ---------- رسايل ---------- */
 function pickedStore(){ try { return JSON.parse(localStorage.getItem('athar.picked') || '[]'); } catch (_) { return []; } }
@@ -463,7 +504,7 @@ function renderMsgs(){
   if (!state.picked.length && phStatus.mode === 'nokey')
     mnote += ' (الأرقام مش محمّلة هنا — الزرار بيظهر جوه التطبيق بس.)';
   else if (!state.picked.length && phStatus.mode === 'err')
-    mnote += ' (الأرقام مش محمّلة' + (phStatus.code ? ' — كود ' + phStatus.code : '') + '، جرّب «حدّث البيانات» في الإعدادات.)';
+    mnote += ' (الأرقام ماوصلتش' + (phStatus.code ? ' — ' + phStatus.code : '') + '، شوف السطر الأحمر في السوق.)';
   el('m-note').textContent = mnote;
   const st = statusStore();
   for (const p of state.picked){
@@ -774,7 +815,7 @@ el('s-refresh').onclick = async () => {
   const n = await loadPhones();
   buildFilters(); renderSectionTabs(); render(); updatePhNote(); renderMsgs();
   note.textContent = n ? ('اتحدّثت — ' + n + ' حساب بقى له رقم.')
-    : (phStatus.mode === 'err' ? ('فشل التحديث' + (phStatus.code ? ' — كود ' + phStatus.code : '') + '.') : 'مفيش تحديث دلوقتي.');
+    : (phStatus.mode === 'err' ? ('فشل التحديث — ' + (phStatus.code || '') + '. ' + (phStatus.hint || '')) : 'مفيش تحديث دلوقتي.');
 };
 el('s-clear').onclick = () => { clearFilters(); el('settings').hidden = true; switchTab('market'); };
 for (const b of document.querySelectorAll('[data-fs]')) b.onclick = () => applyFont(b.dataset.fs);
